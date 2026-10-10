@@ -62,14 +62,24 @@ export function expectedPath(track: LibraryTrack, template: string, albumDir: st
 	return path.join(albumDir, ...tail);
 }
 
-function identityKey(track: LibraryTrack): string {
+/**
+ * Keyed on the artist *folder*, not the albumartist tag: the same track re-downloaded
+ * with a fuller credit ("Faouzia" vs "Faouzia, G.E.M., ILLENIUM") lands in one folder
+ * but would otherwise never meet its twin.
+ */
+function identityKey(track: LibraryTrack, artistDir: string): string {
 	return [
-		normalizeName(track.albumartist ?? track.artist ?? ''),
+		normalizeName(artistDir),
 		albumDirKey(track.album ?? ''),
 		track.discNumber ?? 1,
 		track.trackNumber ?? 0,
 		normalizeTitle(track.title ?? '')
 	].join('|');
+}
+
+export interface ReconcileOptions extends ProbeOptions {
+	/** Rename survivors to the template. Off: only duplicates are collapsed. Default on. */
+	rename?: boolean;
 }
 
 /**
@@ -80,7 +90,7 @@ function identityKey(track: LibraryTrack): string {
 export async function planReconcile(
 	libraryRoot: string,
 	template: string,
-	options: ProbeOptions = {}
+	options: ReconcileOptions = {}
 ): Promise<ReconcilePlan> {
 	const plan: ReconcilePlan = {
 		scanned: 0,
@@ -111,7 +121,7 @@ export async function planReconcile(
 
 	const groups = new Map<string, LibraryTrack[]>();
 	for (const track of tracks) {
-		const key = identityKey(track);
+		const key = identityKey(track, path.basename(path.dirname(albumDirOf.get(track.path)!)));
 		groups.set(key, [...(groups.get(key) ?? []), track]);
 	}
 
@@ -128,6 +138,7 @@ export async function planReconcile(
 		for (const extra of ranked.slice(1))
 			plan.removals.push({ path: extra.path, keeper: keeper.path });
 
+		if (options.rename === false) continue;
 		const target = expectedPath(keeper, template, albumDirOf.get(keeper.path)!);
 		if (target === keeper.path) continue;
 		const move = { from: keeper.path, to: target };

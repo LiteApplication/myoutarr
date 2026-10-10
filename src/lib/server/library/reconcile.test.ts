@@ -51,7 +51,13 @@ describe('planReconcile', () => {
 	});
 	afterEach(() => rmSync(root, { recursive: true, force: true }));
 
-	function audio(rel: string, codec: string[], title: string, track: number) {
+	function audio(
+		rel: string,
+		codec: string[],
+		title: string,
+		track: number,
+		albumArtist = 'Faouzia'
+	) {
 		const file = path.join(root, rel);
 		mkdirSync(path.dirname(file), { recursive: true });
 		execFileSync('ffmpeg', [
@@ -68,7 +74,7 @@ describe('planReconcile', () => {
 			'-metadata',
 			'artist=Faouzia',
 			'-metadata',
-			'album_artist=Faouzia',
+			`album_artist=${albumArtist}`,
 			'-metadata',
 			'album=FILM NOIR',
 			'-metadata',
@@ -77,6 +83,23 @@ describe('planReconcile', () => {
 		]);
 		return file;
 	}
+
+	it('treats a fuller album-artist credit in the same folder as the same track', async () => {
+		const dir = 'Faouzia/Still Breathing (2025)';
+		const plain = audio(`${dir}/a.opus`, ['-c:a', 'libopus'], 'Still Breathing', 1);
+		const credited = audio(
+			`${dir}/b.opus`,
+			['-c:a', 'libopus'],
+			'Still Breathing',
+			1,
+			'Faouzia, G.E.M., ILLENIUM'
+		);
+
+		const plan = await planReconcile(root, LIDARR_TEMPLATE, { ...PROBE, rename: false });
+		expect(plan.removals).toHaveLength(1);
+		expect([plain, credited]).toContain(plan.removals[0].path);
+		expect(plan.moves).toEqual([]);
+	}, 30_000);
 
 	it('collapses an opus/flac pair onto the flac and renames to the Lidarr layout', async () => {
 		const opus = audio('Faouzia/FILM NOIR (2025)/01 - PEACE.opus', ['-c:a', 'libopus'], 'PEACE', 1);

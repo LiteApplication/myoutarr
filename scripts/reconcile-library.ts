@@ -5,7 +5,8 @@
  *   node scripts/reconcile-library.ts --apply    # perform renames + duplicate removal
  *
  * Duplicates (same track, several files) collapse onto the highest-quality
- * copy; the rest are renamed to the configured naming template. Nothing is
+ * copy. With --rename, survivors are also renamed to the configured naming
+ * template (off by default: it rewrites Lidarr-managed trees). Nothing is
  * touched without --apply.
  *
  * The running app holds an exclusive lock on its SQLite file, so a dry run never
@@ -29,7 +30,7 @@ const templateArg = process.argv[flag('--template') + 1];
 const db = apply && !process.argv.includes('--no-db') ? getDb() : undefined;
 const template =
 	flag('--template') >= 0 ? templateArg : db ? getSettings(db).namingTemplate : LIDARR_TEMPLATE;
-const plan = await planReconcile(root, template);
+const plan = await planReconcile(root, template, { rename: process.argv.includes('--rename') });
 const rel = (p: string) => p.slice(root.length + 1);
 
 console.log(`scanned ${plan.scanned} files under ${root}\n`);
