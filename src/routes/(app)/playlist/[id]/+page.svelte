@@ -146,9 +146,9 @@
 					{#if track.album}
 						&nbsp;·&nbsp;
 						{#if track.album.id}
-							<a href="/album/{track.album.id}" class="hover:underline hover:text-ink"
-								>{track.album.name}</a
-							>
+							<a href="/album/{track.album.id}" class="hover:underline hover:text-ink">
+								{track.album.name}
+							</a>
 						{:else}
 							{track.album.name}
 						{/if}

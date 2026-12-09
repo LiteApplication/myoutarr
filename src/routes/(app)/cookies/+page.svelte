@@ -28,8 +28,10 @@
 					href="https://music.youtube.com"
 					target="_blank"
 					rel="noreferrer"
-					class="text-accent hover:underline">music.youtube.com</a
-				>.
+					class="text-accent hover:underline"
+				>
+					music.youtube.com
+				</a>.
 			</li>
 			<li>
 				Install a cookies exporter, e.g.
@@ -37,15 +39,19 @@
 					href="https://chromewebstore.google.com/detail/get-cookiestxt-locally/cclelndahbckbenkjhflpdbgdldlbecc"
 					target="_blank"
 					rel="noreferrer"
-					class="text-accent hover:underline">Get cookies.txt LOCALLY</a
+					class="text-accent hover:underline"
 				>
+					Get cookies.txt LOCALLY
+				</a>
 				(Chrome) or
 				<a
 					href="https://addons.mozilla.org/firefox/addon/cookies-txt/"
 					target="_blank"
 					rel="noreferrer"
-					class="text-accent hover:underline">cookies.txt</a
-				> (Firefox).
+					class="text-accent hover:underline"
+				>
+					cookies.txt
+				</a> (Firefox).
 			</li>
 			<li>
 				With youtube.com open, export in <span class="font-medium text-ink">Netscape</span> format
@@ -61,8 +67,10 @@
 				href="https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp"
 				target="_blank"
 				rel="noreferrer"
-				class="underline">yt-dlp cookies FAQ</a
-			>.
+				class="underline"
+			>
+				yt-dlp cookies FAQ
+			</a>.
 		</p>
 	</section>
 

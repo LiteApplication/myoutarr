@@ -52,9 +52,9 @@
 		<p class="mt-2 text-sm text-ink-muted">
 			{#each data.album.artists as artist, index (artist.name)}
 				{#if index > 0},&nbsp;{/if}
-				{#if artist.id}<a href="/artist/{artist.id}" class="hover:text-ink hover:underline"
-						>{artist.name}</a
-					>{:else}{artist.name}{/if}
+				{#if artist.id}<a href="/artist/{artist.id}" class="hover:text-ink hover:underline">
+						{artist.name}
+					</a>{:else}{artist.name}{/if}
 			{/each}
 			&nbsp;·&nbsp;{data.album.trackCount} tracks{#if data.album.duration}&nbsp;·&nbsp;{data.album
 					.duration}{/if}

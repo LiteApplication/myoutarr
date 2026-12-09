@@ -185,9 +185,9 @@
 					class="accent-accent"
 				/>
 				<span class="text-sm text-ink">
-					Grow <a href="/recommendations" class="text-ink hover:underline"
-						>recommendation playlists</a
-					>
+					Grow <a href="/recommendations" class="text-ink hover:underline">
+						recommendation playlists
+					</a>
 					daily with new songs matching their vibe
 				</span>
 			</label>

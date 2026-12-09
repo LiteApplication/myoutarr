@@ -71,15 +71,17 @@
 		<p class="mt-2 text-sm text-ink-muted">
 			{#each data.song.artists as artist, index (artist.name)}
 				{#if index > 0},&nbsp;{/if}
-				{#if artist.id}<a href="/artist/{artist.id}" class="hover:text-ink hover:underline"
-						>{artist.name}</a
-					>{:else}{artist.name}{/if}
+				{#if artist.id}<a href="/artist/{artist.id}" class="hover:text-ink hover:underline">
+						{artist.name}
+					</a>{:else}{artist.name}{/if}
 			{/each}
 			{#if data.song.album}
 				&nbsp;·&nbsp;{#if data.song.album.id}<a
 						href="/album/{data.song.album.id}"
-						class="hover:text-ink hover:underline">{data.song.album.name}</a
-					>{:else}{data.song.album.name}{/if}
+						class="hover:text-ink hover:underline"
+					>
+						{data.song.album.name}
+					</a>{:else}{data.song.album.name}{/if}
 			{/if}
 			{#if data.song.duration}&nbsp;·&nbsp;{data.song.duration}{/if}
 		</p>
