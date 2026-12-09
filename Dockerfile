@@ -42,7 +42,7 @@ RUN --mount=type=cache,target=/root/.cache/pip,sharing=locked \
 # clients can serve audio. Keep this version in lockstep with the
 # brainicism/bgutil-ytdlp-pot-provider image tag in the compose files.
 RUN --mount=type=cache,target=/root/.cache/pip,sharing=locked \
-	/opt/venv/bin/pip install 'bgutil-ytdlp-pot-provider==1.3.1'
+	/opt/venv/bin/pip install 'bgutil-ytdlp-pot-provider==2.0.2'
 
 WORKDIR /app
 COPY --from=build /app/build ./build
